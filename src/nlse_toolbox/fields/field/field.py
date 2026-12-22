@@ -27,9 +27,9 @@ class Field(
     def init(
         self,
         box,
-        encoding_noise,
+        prop_grad = False,
     ):
-        super().init(box)
-        self.add_noise(
-            noise = encoding_noise,
+        super().init(
+            box = box,
+            prop_grad = prop_grad,
         )

@@ -46,13 +46,17 @@ class ContinuousFeatureGaussian(
             self.fixed_phase_mask = computing_config["fixed_phase_mask"]
         else:
             self.fixed_phase_mask = False
+            
+        if ("rng_seed" in computing_config.keys()):
+            # if rng_seed it fixes the starting random phase, if it is an rng it changes each time the encoding is called
+            self.rng_seed = computing_config["rng_seed"]
+        else:
+            self.rng_seed = 42
     
     def encode_feature(
         self,
-        f,
+        feature,
         box,
     ):
-        self._set_feature(f)
-        box.init_beams(
-            box.solver.encoding_noise,
-        )
+        self._set_feature(feature)
+        box.init_beams()

@@ -19,3 +19,19 @@ def phase_encoding(f, region):
 def amplitude_encoding(f, region):
     region += f
     return region
+
+
+def amplitude_gradient(
+    f,
+    region,
+):
+    region += 1.
+    return region
+
+def phase_gradient(
+    f,
+    region,
+):
+    region += 1.j * 2*np.pi 
+    region *= np.exp(1.j * 2*np.pi * f)
+    return region

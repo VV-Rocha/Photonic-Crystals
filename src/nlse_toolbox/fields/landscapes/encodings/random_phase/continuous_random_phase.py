@@ -6,12 +6,13 @@ class ContinuousRandomSpecklePhaseMask:
         self,
         box,
         speckle_size,
-        seed=None,
+        rng = None,
     ):
         ny, nx = box.mesh.field_shape
         dy, dx = box.mesh.dy, box.mesh.dx
         
-        rng = np.random.default_rng(seed)
+        if (type(rng) is int):
+            rng = np.random.default_rng(rng)
 
         # Random complex spectrum
         noise = (
@@ -48,5 +49,8 @@ class ContinuousRandomSpecklePhaseMask:
 
         self.random_phase_mask = phase
             
-    def add_random_phase(self,):
+    def add_random_phase(self):
         self.field *= np.exp(1.j * self.random_phase_mask)
+        
+        if hasattr(self, "gradient"):
+            self.gradient *= np.exp(1.j * self.random_phase_mask)

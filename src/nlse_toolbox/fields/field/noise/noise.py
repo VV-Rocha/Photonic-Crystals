@@ -5,6 +5,24 @@ class WhitenoiseField:
     def add_noise(
         self,
         noise,
+        overwrite_field = True,
+        solving = False,
     ):
         """ Add white noise to the field."""
-        introduce_noise(self.field, noise)
+        if overwrite_field:
+            introduce_noise(
+                self.field,
+                noise,
+                overwrite_field,
+                solving,
+                None if not hasattr(self, "gradient") else self.gradient,
+            )
+        else:
+            field, gradient = introduce_noise(
+                self.field,
+                noise,
+                overwrite_field,
+                solving,
+                None if not hasattr(self, "gradient") else self.gradient,
+            )
+            return field, gradient

@@ -71,7 +71,26 @@ class FolderMethods(StorageConfig):
         if storage_mode:
             self.make_folder(relative_directory = relative_directory)
         return self.home + relative_directory
-            
+
+class MetadataDirectories(FolderMethods):
+    @property
+    def metadata_rel_directory(self,):
+        return "Metadata/"
+    
+    def metadata_filename(
+        self,
+        index,
+    ):
+        return f"metadata_{index}.h5"
+    
+    def get_metadata_dir(
+        self,
+        idx,
+        storage_mode = False,
+    ):
+        return self.get_directory(self.metadata_rel_directory, storage_mode=storage_mode) + self.metadata_filename(index=idx)
+
+
 class FieldDirectories(FolderMethods):
     @property
     def field_rel_directory(self,):

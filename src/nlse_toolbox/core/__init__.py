@@ -1,6 +1,7 @@
 __all__ = [
     # solvers
     'SplitStepSolver',
+    'HSplitStepSolver',
     # meshes
     'Mesh2D',
     # medium
@@ -13,10 +14,13 @@ __all__ = [
     'AnalysisBox',
     'AnalogousTime2DSimulationBox',
     # storage
-    'StorageField',
+    'Storage',
     'LoadSimulation',
+    # detectors
+    'IntensityDetection',
     # analysis
     'find_moire_lattice_vectors',
+    'FI_detection_sampler'
     # plotting
     'plot_2d',
     'plot_3d',
@@ -40,14 +44,19 @@ from .engines.solvers.nls.coefficients.models import LatticePhotorefractiveModel
 from .engines.solvers.nls.coefficients.models import WavevectorPhotorefractiveModel
 
 # expose solvers
-from .engines.solvers.nls.solver_2d.solver import MetadataSplitStepSolver as SplitStepSolver
+from .engines.solvers.nls.solver_2d.solver import SplitStepSolver
+from .engines.solvers.nls.solver_2d.solver_oc import HSplitStepSolver
 
 # storage
-from .storage.store_methods import StorageField
+from .storage.store_methods import Storage
+
+# detectors
+from .detectors.intensity_based import IntensityDetection
 
 # analysis
 from .analysis.bandstructures.moire_lattice_vectors.find_lattice_vectors import find_moire_lattice_vectors
 from .analysis.bandstructures.eigendecomposition.decomposition import photorefractive_bandstructure
+from .analysis.metadata.fisher_information.compute import FI_detection_sampler
 
 # plotting
 from .plotting import plot_2d

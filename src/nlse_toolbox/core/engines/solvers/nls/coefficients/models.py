@@ -156,9 +156,19 @@ class WavevectorPhotorefractiveModel:
     def _adimensionalization_factors(self, media, ref_beam):
         """ Compute adimensionalization factors for transversal and longitudinal directions."""
         self.ref_beam = ref_beam
-        self.transversal_adim_factor = 1. / (media.medium_beams[ref_beam].k * sqrt(media.medium_beams[ref_beam].n * media.medium_beams[ref_beam].delta_n_max))
-        self.longitudinal_adim_factor = 1. / (media.medium_beams[ref_beam].k * media.medium_beams[ref_beam].delta_n_max)
-    
+        if (media.medium_beams[ref_beam].delta_n_max != 0.) and (media.medium_beams[ref_beam].n != 0.):
+            self.transversal_adim_factor = 1. / (media.medium_beams[ref_beam].k * sqrt(media.medium_beams[ref_beam].n * media.medium_beams[ref_beam].delta_n_max))
+        elif (media.medium_beams[ref_beam].n == 0.):
+            self.transversal_adim_factor = 1. / (media.medium_beams[ref_beam].k * sqrt(media.medium_beams[ref_beam].delta_n_max))
+        elif (media.medium_beams[ref_beam].delta_n_max == 0.):
+            self.transversal_adim_factor = 1. / (media.medium_beams[ref_beam].k * sqrt(media.medium_beams[ref_beam].n))
+        else:
+            self.transversal_adim_factor = 1. / (media.medium_beams[ref_beam].k)
+        if (media.medium_beams[ref_beam].delta_n_max != 0.):
+            self.longitudinal_adim_factor = 1. / (media.medium_beams[ref_beam].k * media.medium_beams[ref_beam].delta_n_max)
+        else:
+            self.longitudinal_adim_factor = 1. / (media.medium_beams[ref_beam].k)
+                
     def init_coefs(self, media):
         """ Initialize the coefficients for the model based on adimensionalization factors."""
         self.beam_coefs = {}

@@ -15,10 +15,10 @@ class SolverInit:
         if ("backend" in solver_config.keys()):
             self.backend = solver_config["backend"]
         
-        if ("encoding_noise" in solver_config.keys()):
-            self.encoding_noise = solver_config["encoding_noise"]
+        if ("input_noise" in solver_config.keys()):
+            self.input_noise = solver_config["input_noise"]
         else:
-            self.encoding_noise = 0.
+            self.input_noise = 0.
             
         if ("detection_noise" in solver_config.keys()):
             self.detection_noise = solver_config["detection_noise"]
@@ -31,7 +31,17 @@ class SolverInit:
         if ("verbose") in solver_config.keys():
             self.verbose = solver_config["verbose"]
         else:
-            self.verbose = 2
+            self.verbose = 1
+            
+        if ("prop_grad") in solver_config.keys():
+            self.prop_grad = solver_config["prop_grad"]
+        else:
+            self.prop_grad = False
+            
+        if ("medium_noise") in solver_config.keys():
+            self.medium_noise = solver_config["medium_noise"]
+        
+        self.solving = False
         
         super().__init__(*args, **kwargs,)
     

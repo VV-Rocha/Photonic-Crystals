@@ -11,32 +11,36 @@ class AnalogousTime2DSimulationBox(Detection):
         mesh: object,
         solver: object,
         storage: object,
+        detector: object = None,
     ):
         self.mesh = mesh
         self.beams = beams
         self.media = media
         self.model = model
         self.solver = solver
+        self.detector = detector
         self.storage = storage
     
-    def init(self, config_module, *args, **kwargs):
+    def init(
+        self,
+        config_module,
+        init_beams = True,
+        *args,
+        **kwargs,
+    ):
         self._store_config(config_module)
         
         self.mesh.init()
         self.model.init(self, *args, **kwargs)
-        self.init_beams(
-            encoding_noise = self.solver.encoding_noise,
-        )
+        if init_beams:
+            self.init_beams()
         self.solver.init(self)
     
-    def init_beams(
-        self,
-        encoding_noise=0.,
-    ):
+    def init_beams(self,):
         for beam in self.beams.values():
             beam.init(
                 self,
-                encoding_noise = encoding_noise,
+                prop_grad = self.solver.prop_grad,
             )
             self.random_phase(
                 beam = beam,
@@ -50,7 +54,11 @@ class AnalogousTime2DSimulationBox(Detection):
             if beam.random_phase:
                 if ((not beam.fixed_phase_mask) or (not hasattr(beam, "random_phase_mask"))):
                     print("Generating Speckle")
-                    beam.gen_random_phase_mask(self, beam.speckle_size)
+                    beam.gen_random_phase_mask(
+                        self,
+                        beam.speckle_size,
+                        rng = beam.rng_seed,
+                    )
                 beam.add_random_phase()
 
     def solve(self,):

@@ -20,6 +20,63 @@ where = ["src"]
 [dependency-groups]
 simulation-env = [
     "imageio>=2.37.4",
+    "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "sympy>=1.14.0",
+]
+simulation-torch-env = [
+    "torch>=2.14.1",
+    "arrayfire==3.8.0",
+    "cloudpickle==3.1.2",
+    "contourpy==1.3.3",
+    "cycler==0.12.1",
+    "distro==1.9.0",
+    "fonttools==4.63.0",
+    "h5py==3.16.0",
+    "imageio==2.37.4",
+    "joblib==1.6.0",
+    "kiwisolver==1.5.0",
+    "matplotlib==3.11.1",
+    "mpmath==1.3.0",
+    "narwhals==2.27.1",
+    "numpy==2.5.2",
+    "packaging==26.3",
+    "photonic-crystals",
+    "pillow==12.3.0",
+    "pyparsing==3.3.2",
+    "python-dateutil==2.9.0.post0",
+    "scikit-build==0.19.1",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "setuptools==84.0.0",
+    "six==1.17.0",
+    "sympy==1.14.0",
+    "threadpoolctl==3.7.0",
+    "wheel==0.48.0",
+    "reportlab>=5.1.0",
+    "fpdf>=1.7.2",
+]
+
+torch-env = [
+    "imageio>=2.37.4",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "sympy>=1.14.0",
+    "torch>=2.14.1",
+    "torchvision>=0.29.1",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+photonic-crystals = { workspace = true }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.workspace]
+members = [
+    ".",
 ]

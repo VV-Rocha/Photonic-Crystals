@@ -1,10 +1,32 @@
 import h5py
-import pickle
+from pathlib import Path
 
-from .directories import FieldDirectories
+from .directories import FieldDirectories, MetadataDirectories
 
 
-class StorageField(FieldDirectories):
+class StorageMetadata(
+    MetadataDirectories
+):
+    def store_metadata(
+        self,
+        metadata,
+        index,
+    ):
+        file_dir = self.get_metadata_dir(index, storage_mode=True)
+
+        file_dir = str(Path(file_dir).resolve())
+        
+        with h5py.File(file_dir, "w") as f:
+            for group_beam_key in metadata.keys():
+                _group = f.create_group(group_beam_key)
+                for function_key in metadata[group_beam_key].keys():
+                    _group.create_dataset(function_key, data=metadata[group_beam_key][function_key])
+        f.close()
+
+
+class StorageField(
+    FieldDirectories,
+):
     """ Class to store simulation fields to storage."""
     def store_step(
         self,
@@ -50,3 +72,10 @@ class StorageField(FieldDirectories):
             for beam_key, beam_value in box.beams.items():
                 hf.create_dataset(beam_key, data=beam_value.field)
         hf.close()
+        
+        
+class Storage(
+    StorageField,
+    StorageMetadata,
+):
+    pass

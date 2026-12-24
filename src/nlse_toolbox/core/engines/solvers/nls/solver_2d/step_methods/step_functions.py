@@ -26,8 +26,7 @@ def _linear_step(
     
     field[:,:] = exp * field
     field[:,:] = af.signal.ifft2(field)
-    
-    return exp
+
 
 def _nonlinear_step(
     field,
@@ -48,8 +47,6 @@ def _nonlinear_step(
     
     # nonlinear term
     field[:, :] = exp * field[:, :]
-
-    return exp
 
 def _absorption_step(field, exp):
     """
